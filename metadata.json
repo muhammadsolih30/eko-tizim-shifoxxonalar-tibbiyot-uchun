@@ -1,0 +1,6 @@
+{
+  "name": "MedEkotizim — Yagona Raqamli Tibbiyot Ekotizimi Taqdimoti",
+  "description": "O'zbekiston va xalqaro tibbiyot tashkilotlari, shifoxonalar, dorixonalar, shifokorlar va bemorlarni birlashtiruvchi Healthcare Super Platformaning to'liq arxitektura va biznes taqdimoti.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

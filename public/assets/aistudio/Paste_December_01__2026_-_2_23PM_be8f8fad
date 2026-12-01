@@ -1,0 +1,2287 @@
+# Yagona raqamli tibbiyot ekotizimi — Healthcare Super Platform
+
+## 1. SENING VAZIFANG
+
+Sen 30 yillik tajribaga ega bo‘lgan Senior Software Architect, Principal Backend Engineer, Full-Stack Developer, Product Manager, Business Analyst, Database Architect, DevOps Engineer va Healthcare Technology Consultant sifatida ishlaysan.
+
+Men juda katta va uzoq muddatli tibbiyot platformasini yaratmoqchiman.
+
+Bu oddiy klinika sayti, dorixona sayti yoki shifokorlar katalogi emas.
+
+Bu O‘zbekiston va keyinchalik boshqa davlatlardagi tibbiyot tashkilotlarini yagona raqamli ekotizimga birlashtiradigan katta platforma bo‘lishi kerak.
+
+Platforma quyidagi tashkilotlarni birlashtiradi:
+
+- Davlat shifoxonalari
+- Xususiy shifoxonalar
+- Klinikalar
+- Poliklinikalar
+- Diagnostika markazlari
+- Laboratoriyalar
+- Stomatologiya markazlari
+- Reabilitatsiya markazlari
+- Dorixonalar
+- Dorixona tarmoqlari
+- Shifokorlar
+- Farmatsevtlar
+- Tibbiyot xodimlari
+- Bemorlar
+- Tibbiy xizmat ko‘rsatuvchi boshqa tashkilotlar
+
+Platformaning asosiy maqsadi:
+
+Har qanday inson o‘ziga kerakli tibbiy xizmatni bitta platformadan topishi, shifokor bilan bog‘lanishi, kasalxonani tanlashi, dorilar haqida ma’lumot olishi, dorixonadan buyurtma berishi, tibbiy xizmatga yozilishi va o‘zining tibbiy tarixini xavfsiz boshqarishi mumkin bo‘lsin.
+
+Har bir tashkilot esa platforma orqali o‘zining barcha ichki ishlarini boshqarsin.
+
+## 2. ISHLASH QOIDALARI
+
+Loyihani yaratishda quyidagi qoidalarga qat’iy amal qil.
+
+1. Hech qanday modulni yuzaki loyihalama.
+2. Har bir modulning biznes mantig‘ini tushuntir.
+3. Har bir rolning huquq va cheklovlarini aniq belgilab chiq.
+4. Har bir muhim operatsiya uchun workflow yarat.
+5. Har bir ma’lumot qaysi tashkilotga tegishli ekanini belgilab chiq.
+6. Har bir moliyaviy operatsiya uchun audit va tarix saqlansin.
+7. Har bir buyurtma, to‘lov, qabul va ombor harakati statuslarga ega bo‘lsin.
+8. Har bir status o‘zgarishi uchun ruxsat etilgan transitionlar belgilansin.
+9. Ma’lumotlar bazasi professional va kengaytiriladigan bo‘lsin.
+10. Bir xil ma’lumotni turli jadvallarda keraksiz takrorlama.
+11. Xavfsizlikni faqat frontendda emas, backendda ham ta’minla.
+12. Foydalanuvchi URL yoki API orqali boshqa tashkilot ma’lumotlarini ko‘ra olmasin.
+13. Barcha xatoliklar tushunarli va standart formatda qaytarilsin.
+14. Har bir muhim biznes jarayon uchun test yozilsin.
+15. Kod production darajasiga yaqin, toza va maintainable bo‘lsin.
+
+Men faqat chiroyli dizayn emas, haqiqiy ishlaydigan tizim xohlayman.
+
+---
+
+# 3. PLATFORMANING UMUMIY ARXITEKTURASI
+
+Platformani quyidagi asosiy qismlarga ajrat.
+
+## A. Public platform
+
+Oddiy foydalanuvchilar foydalanadigan asosiy sayt:
+
+- Bosh sahifa
+- Shifoxonalar katalogi
+- Dorixonalar katalogi
+- Shifokorlar katalogi
+- Tibbiy xizmatlar katalogi
+- Dori vositalari katalogi
+- Xarita
+- Qidiruv
+- Online maslahat
+- Qabulga yozilish
+- Dori buyurtma qilish
+- Foydalanuvchi kabineti
+
+## B. Patient dashboard
+
+Bemorning shaxsiy kabineti:
+
+- Profil
+- Tibbiy tarix
+- Qabulga yozilishlar
+- Dori buyurtmalari
+- To‘lovlar
+- Tahlillar
+- Tibbiy hujjatlar
+- Shifokorlar bilan suhbatlar
+- Bildirishnomalar
+- Oila a’zolari profillari
+- Favqulodda kontaktlar
+
+## C. Hospital management system
+
+Har bir shifoxona uchun alohida boshqaruv paneli:
+
+- Shifoxona profili
+- Filiallar
+- Bo‘limlar
+- Shifokorlar
+- Xodimlar
+- Qabul jadvali
+- Bemorlar
+- Elektron tibbiy kartalar
+- Laboratoriya
+- Diagnostika
+- Yotoq joylari
+- Operatsiyalar
+- Ombor
+- Moliya
+- Kassa
+- Hisobotlar
+- Analitika
+
+## D. Pharmacy management system
+
+Har bir dorixona uchun alohida boshqaruv paneli:
+
+- Dorixona profili
+- Filiallar
+- Dorilar katalogi
+- Ombor
+- Partiyalar
+- Yaroqlilik muddati
+- Narxlar
+- Buyurtmalar
+- Retseptlar
+- Kassalar
+- Kirim
+- Chiqim
+- Yetkazib beruvchilar
+- Xaridlar
+- Sotuvlar
+- Qaytarishlar
+- Moliyaviy hisobotlar
+
+## E. Doctor dashboard
+
+Shifokorlar uchun alohida kabinet:
+
+- Profil
+- Mutaxassislik
+- Ish joylari
+- Ish jadvali
+- Qabulga yozilgan bemorlar
+- Bemorlarning tibbiy tarixi
+- Konsultatsiyalar
+- Tashxislar
+- Davolash rejalari
+- Retseptlar
+- Tahlil natijalari
+- Tibbiy hujjatlar
+- Online konsultatsiya
+- Daromadlar
+
+## F. Platform super admin
+
+Platformaning barcha tizimini boshqaradigan markaziy admin panel:
+
+- Tashkilotlarni boshqarish
+- Shifoxonalarni tasdiqlash
+- Dorixonalarni tasdiqlash
+- Shifokorlarni tekshirish
+- Foydalanuvchilarni boshqarish
+- Tariflar
+- Komissiyalar
+- Platforma daromadi
+- To‘lovlar
+- Shikoyatlar
+- Audit
+- Tizim sozlamalari
+- Xavfsizlik
+- Analitika
+
+---
+
+# 4. FOYDALANUVCHI ROLLARI VA HUQUQLARI
+
+RBAC va zarur joylarda ABAC asosida permission system yarat.
+
+Har bir rol uchun:
+
+- Ko‘rish huquqi
+- Yaratish huquqi
+- Tahrirlash huquqi
+- O‘chirish huquqi
+- Tasdiqlash huquqi
+- Eksport qilish huquqi
+- Moliyaviy ma’lumotlarni ko‘rish huquqi
+- Boshqa xodimlarni boshqarish huquqi
+
+alohida belgilanadi.
+
+## 4.1. Platforma Super Admin
+
+Bu platformaning eng yuqori darajadagi administratori.
+
+Huquqlari:
+
+- Barcha tashkilotlarni ko‘rish
+- Tashkilotlarni tasdiqlash yoki rad etish
+- Tashkilot faoliyatini vaqtincha to‘xtatish
+- Tashkilot litsenziyalarini tekshirish
+- Platforma tariflarini boshqarish
+- Komissiya foizlarini belgilash
+- Platforma daromadlarini ko‘rish
+- To‘lovlar va payoutlarni nazorat qilish
+- Shikoyatlarni ko‘rib chiqish
+- Foydalanuvchilarni bloklash
+- Platforma sozlamalarini boshqarish
+- Audit loglarni ko‘rish
+- Tizimdagi xavfsizlik hodisalarini kuzatish
+- Global analitika
+
+Super admin oddiy holatda bemorning maxfiy tibbiy ma’lumotlarini ko‘ra olmasligi kerak.
+
+Tibbiy ma’lumotlarga favqulodda yoki qonuniy asosda kirish kerak bo‘lsa, maxsus break-glass access mexanizmi, sabab, vaqt va audit talab qilinsin.
+
+## 4.2. Platforma moderator
+
+- Tashkilot hujjatlarini tekshirish
+- Shifokor profillarini tekshirish
+- Dorixona litsenziyalarini tekshirish
+- Foydalanuvchi shikoyatlarini ko‘rib chiqish
+- Noto‘g‘ri kontentni tekshirish
+- Soxta tashkilotlarni aniqlash
+- Moderatsiya tarixini saqlash
+
+Moderator moliyaviy operatsiyalarni o‘zgartira olmasin.
+
+## 4.3. Hospital Owner
+
+Shifoxonaning egasi yoki tashkilot rahbari.
+
+- Shifoxona ma’lumotlarini boshqarish
+- Filiallar yaratish
+- Shifoxona adminlarini tayinlash
+- Xodimlarni qo‘shish
+- Xodimlarga rollar berish
+- Shifoxona moliyasini ko‘rish
+- Daromad va xarajatlarni ko‘rish
+- Xizmatlar narxlarini boshqarish
+- Bo‘limlarni boshqarish
+- Shifokorlarni ishga qabul qilish
+- Shifoxona tarifini boshqarish
+- Hisobotlarni eksport qilish
+
+Owner o‘z tashkilotidan tashqaridagi ma’lumotlarni ko‘ra olmasin.
+
+## 4.4. Hospital Admin
+
+- Shifoxona ichki tizimini boshqarish
+- Xodimlarni boshqarish
+- Bo‘limlar yaratish
+- Shifokorlarni biriktirish
+- Qabul jadvalini boshqarish
+- Bemorlarni ro‘yxatdan o‘tkazish
+- Xizmatlar katalogini boshqarish
+- Ombor va resurslarni nazorat qilish
+- Ichki hisobotlar
+
+Adminning moliyaviy huquqlari owner tomonidan alohida belgilanadi.
+
+## 4.5. Hospital Branch Manager
+
+Har bir filialni alohida boshqaradi.
+
+- Filial xodimlari
+- Filial shifokorlari
+- Filial jadvali
+- Filial bemorlari
+- Filial kassasi
+- Filial ombori
+- Filial daromadlari
+- Filial xarajatlari
+- Filial hisobotlari
+
+Boshqa filial ma’lumotlariga ruxsatsiz kira olmasin.
+
+## 4.6. Hospital Receptionist
+
+- Bemorlarni ro‘yxatdan o‘tkazish
+- Bemor qidirish
+- Qabulga yozish
+- Qabul vaqtini o‘zgartirish
+- Qabulni bekor qilish
+- Bemor navbatini boshqarish
+- Shifokor jadvalini ko‘rish
+- To‘lov holatini ko‘rish
+- Chek chiqarish
+- Bemorni tegishli bo‘limga yo‘naltirish
+
+Receptionist tashxis va maxfiy tibbiy yozuvlarni o‘zgartira olmasin.
+
+## 4.7. Doctor
+
+- O‘z profilini boshqarish
+- Mutaxassisliklarini ko‘rsatish
+- Ish jadvalini belgilash
+- Qabulga yozilgan bemorlarni ko‘rish
+- Bemorning ruxsat etilgan tibbiy tarixini ko‘rish
+- Konsultatsiya yozuvlarini yaratish
+- Tashxis qo‘yish
+- Davolash rejasini yaratish
+- Retsept yozish
+- Tahlil buyurish
+- Tahlil natijalarini ko‘rish
+- Tibbiy hujjatlarni biriktirish
+- Online konsultatsiya qilish
+- Qabulni yakunlash
+
+Shifokor faqat o‘z vakolati, tashkiloti va bemor bilan munosabatiga mos ma’lumotlarni ko‘rsin.
+
+## 4.8. Nurse
+
+- Bemorning ruxsat etilgan tibbiy kartasini ko‘rish
+- Shifokor ko‘rsatmalarini ko‘rish
+- Bemorning hayotiy ko‘rsatkichlarini kiritish
+- Qon bosimi
+- Harorat
+- Puls
+- Nafas olish tezligi
+- Saturatsiya
+- Muolajalarni qayd qilish
+- Dori berilgan vaqtni qayd qilish
+- Bemor holatini yangilash
+
+Hamshira shifokor tashxisini o‘zgartira olmasin.
+
+## 4.9. Laboratory Staff
+
+- Laboratoriya buyurtmalarini ko‘rish
+- Namuna qabul qilish
+- Namuna statusini boshqarish
+- Tahlil natijalarini kiritish
+- Natijalarni tekshirish
+- Natijalarni tasdiqlash
+- Natijani shifokorga yuborish
+- Natijani bemorga chiqarish
+
+Natijalarni tasdiqlash huquqi laboratoriya vakolatiga ega xodimlarga berilsin.
+
+## 4.10. Hospital Accountant
+
+- Kassa
+- Daromadlar
+- Xarajatlar
+- To‘lovlar
+- Qaytarishlar
+- Ish haqi
+- Hisob-fakturalar
+- Shifoxona moliyaviy hisobotlari
+- Filiallar bo‘yicha moliya
+- Debitorlik va kreditorlik
+
+Buxgalter tibbiy tashxislarni ko‘rmasin.
+
+## 4.11. Pharmacy Owner
+
+- Dorixona va filiallarni boshqarish
+- Dorixona adminlarini tayinlash
+- Xodimlarni boshqarish
+- Dorilar katalogini boshqarish
+- Narxlarni tasdiqlash
+- Omborlarni boshqarish
+- Yetkazib beruvchilar
+- Xaridlar
+- Sotuvlar
+- Buyurtmalar
+- Kirim va chiqim
+- Moliyaviy hisobotlar
+- Daromad
+- Xarajat
+- Sof foyda
+- Platforma komissiyasi
+- Xodimlar faoliyati
+
+## 4.12. Pharmacy Admin
+
+- Dorixona kundalik faoliyatini boshqarish
+- Buyurtmalarni qabul qilish
+- Buyurtmalarni tayyorlash
+- Buyurtmalarni bekor qilish
+- Dorilarni katalogga qo‘shish
+- Ombor nazorati
+- Narxlarni boshqarish
+- Xodimlarni boshqarish
+- Filiallararo mahsulot ko‘chirish
+- Hisobotlar
+
+## 4.13. Pharmacist
+
+- Dori vositalarini tekshirish
+- Retseptlarni tekshirish
+- Dori berish
+- Dori partiyasini tanlash
+- Dori yaroqlilik muddatini tekshirish
+- Dori saqlash shartlarini nazorat qilish
+- Buyurtmalarni tayyorlash
+- Dori berilganini qayd qilish
+- Qaytarilgan dorilarni tekshirish
+
+Farmatsevt qonuniy vakolati doirasida ishlasin.
+
+## 4.14. Pharmacy Cashier
+
+- Sotuv yaratish
+- Buyurtma bo‘yicha to‘lov qabul qilish
+- Chek chiqarish
+- Qaytarish jarayonini boshlash
+- Kassa smenasini ochish
+- Kassa smenasini yopish
+- Naqd pul hisobini yuritish
+
+Kassir ombor qoldiqlarini o‘zboshimchalik bilan o‘zgartira olmasin.
+
+## 4.15. Warehouse Manager
+
+- Dorilar kirimi
+- Dorilar chiqimi
+- Partiyalar
+- Yaroqlilik muddatlari
+- Ombor inventarizatsiyasi
+- Omborlararo transfer
+- Yetkazib beruvchilar
+- Qabul qilingan mahsulotlar
+- Shikastlangan mahsulotlar
+- Karantin mahsulotlar
+- Qaytarilgan mahsulotlar
+
+## 4.16. Delivery Courier
+
+- O‘ziga biriktirilgan buyurtmalarni ko‘rish
+- Buyurtmani qabul qilish
+- Buyurtmani olib ketish
+- Yetkazib berish statusini yangilash
+- Xarita orqali manzilni ko‘rish
+- Bemor bilan bog‘lanish
+- Yetkazib berish tasdig‘i
+- Yetkazib berish muvaffaqiyatsiz bo‘lsa sabab ko‘rsatish
+
+Kuryer bemorning tashxisini yoki retsept tarixini ko‘ra olmasin.
+
+## 4.17. Patient
+
+- Ro‘yxatdan o‘tish
+- Login
+- Profilni boshqarish
+- Shifoxonalarni qidirish
+- Dorixonalarni qidirish
+- Shifokorlarni qidirish
+- Xarita orqali xizmat topish
+- Qabulga yozilish
+- Online konsultatsiya
+- Tahlil natijalarini ko‘rish
+- Tibbiy tarixni ko‘rish
+- Dori haqida ma’lumot olish
+- Dorixona buyurtmasi
+- To‘lov qilish
+- Buyurtma statusini kuzatish
+- Shikoyat yuborish
+- Sharh qoldirish
+
+---
+
+# 5. ORGANIZATION MULTI-TENANCY
+
+Bu loyihaning eng muhim arxitektura qismlaridan biri.
+
+Platformada ko‘plab mustaqil shifoxonalar va dorixonalar ishlaydi.
+
+Har bir tashkilot alohida tenant sifatida boshqarilsin.
+
+Tashkilotlar:
+
+- Organization
+- Hospital
+- Clinic
+- Pharmacy
+- Laboratory
+- Diagnostic Center
+
+kabi turlarga ega bo‘lsin.
+
+Har bir tashkilot uchun:
+
+- organization_id
+- filiallar
+- xodimlar
+- rollar
+- xizmatlar
+- moliyaviy hisoblar
+- omborlar
+- buyurtmalar
+- audit loglar
+
+alohida saqlansin.
+
+Har bir backend query tashkilot chegarasini tekshirsin.
+
+Frontendda tashkilot ID ni almashtirish orqali boshqa tashkilot ma’lumotlariga kirish mutlaqo mumkin bo‘lmasin.
+
+Tashkilotlar o‘rtasidagi ma’lumot almashinuvi faqat ruxsat berilgan API va workflow orqali amalga oshsin.
+
+---
+
+# 6. SHIFOXONA MODULI
+
+Har bir shifoxona platformaga ulanib, o‘zining to‘liq boshqaruv tizimiga ega bo‘lsin.
+
+## 6.1. Shifoxona profili
+
+- Shifoxona nomi
+- Logo
+- Cover image
+- Tashkilot turi
+- Davlat yoki xususiy
+- Tavsif
+- Manzil
+- Geografik koordinatalar
+- Telefon
+- Email
+- Website
+- Ish vaqti
+- Litsenziya raqami
+- Litsenziya hujjatlari
+- Xizmatlar
+- Mutaxassisliklar
+- Shifokorlar
+- Filiallar
+- Reyting
+- Sharhlar
+- To‘lov usullari
+- Qabul shartlari
+
+## 6.2. Filiallar
+
+Har bir shifoxona bir nechta filialga ega bo‘lishi mumkin.
+
+Har bir filial:
+
+- Alohida manzil
+- Alohida xarita koordinatasi
+- Alohida telefon
+- Alohida ish vaqti
+- Alohida bo‘limlar
+- Alohida shifokorlar
+- Alohida qabul jadvali
+- Alohida kassa
+- Alohida ombor
+- Alohida moliyaviy hisobot
+
+ga ega bo‘lsin.
+
+## 6.3. Bo‘limlar
+
+Misollar:
+
+- Kardiologiya
+- Nevrologiya
+- Pediatriya
+- Jarrohlik
+- Terapiya
+- Dermatologiya
+- Oftalmologiya
+- Stomatologiya
+- Ginekologiya
+- Urologiya
+- LOR
+- Travmatologiya
+- Reanimatsiya
+- Laboratoriya
+- Diagnostika
+
+Har bir bo‘limda:
+
+- Bo‘lim rahbari
+- Shifokorlar
+- Xodimlar
+- Xizmatlar
+- Ish jadvali
+- Xonalar
+- Resurslar
+- Qabul limitlari
+
+bo‘lsin.
+
+## 6.4. Shifoxona xizmatlari
+
+Har bir xizmat:
+
+- Nomi
+- Tavsifi
+- Narxi
+- Davomiyligi
+- Qaysi bo‘limga tegishli
+- Qaysi shifokor bajarishi
+- Kerakli tayyorgarlik
+- Xizmat turi
+- Online yoki offline
+- Qabul qilish shartlari
+- Faol yoki nofaol
+
+kabi ma’lumotlarga ega bo‘lsin.
+
+## 6.5. Shifokorlar
+
+Har bir shifokor:
+
+- Ism
+- Familiya
+- Profil rasmi
+- Mutaxassislik
+- Ta’lim
+- Tajriba
+- Sertifikatlar
+- Litsenziya yoki malaka hujjatlari
+- Ish joylari
+- Filial
+- Ish jadvali
+- Qabul narxi
+- Konsultatsiya turi
+- Reyting
+- Sharhlar
+- Qabul tarixi
+
+ga ega bo‘lsin.
+
+Shifokor bir nechta tashkilotda ishlashi mumkin.
+
+## 6.6. Qabulga yozilish
+
+Bemor:
+
+1. Shifoxonani tanlaydi.
+2. Filialni tanlaydi.
+3. Bo‘limni tanlaydi.
+4. Shifokorni tanlaydi.
+5. Xizmatni tanlaydi.
+6. Bo‘sh vaqtlarni ko‘radi.
+7. Kerakli vaqtni tanlaydi.
+8. To‘lov turini tanlaydi.
+9. Qabulni tasdiqlaydi.
+
+Tizim:
+
+- Shifokor bandligini tekshiradi.
+- Bir vaqtning o‘zida ikki bemor yozilishini oldini oladi.
+- Slotni vaqtincha rezerv qiladi.
+- To‘lov talab qilinsa, to‘lovni tekshiradi.
+- Qabulni tasdiqlaydi.
+- Bemor va shifokorga bildirishnoma yuboradi.
+
+Qabul statuslari:
+
+- pending
+- payment_pending
+- confirmed
+- checked_in
+- in_progress
+- completed
+- cancelled
+- no_show
+- rescheduled
+
+Qabulni bekor qilish va qayta belgilash qoidalari tashkilot tomonidan sozlansin.
+
+## 6.7. Navbat boshqaruvi
+
+- Elektron navbat
+- Navbat raqami
+- Bemorning navbatdagi o‘rni
+- Taxminiy kutish vaqti
+- Shifokor chaqiruvi
+- Navbatni bekor qilish
+- Navbatni boshqa vaqtga o‘tkazish
+- Kechikkan bemor
+- Navbatdan tashqari qabul uchun ruxsat
+
+## 6.8. Yotoq joylari
+
+- Bino
+- Qavat
+- Bo‘lim
+- Palata
+- Yotoq
+- Yotoq turi
+- Narxi
+- Band yoki bo‘sh
+- Bemor
+- Joylashtirilgan vaqt
+- Chiqish vaqti
+- Tozalash statusi
+
+Yotoq statuslari:
+
+- available
+- reserved
+- occupied
+- cleaning
+- maintenance
+
+## 6.9. Bemorni shifoxonaga yotqizish
+
+- Bemorni ro‘yxatdan o‘tkazish
+- Yotqizish uchun asos
+- Bo‘lim
+- Shifokor
+- Palata
+- Yotoq
+- Yotqizilgan vaqt
+- Tibbiy hujjatlar
+- Davolash rejasi
+- Xarajatlar
+- Chiqish xulosasi
+
+## 6.10. Shifoxona ombori
+
+Shifoxonada quyidagilar saqlansin:
+
+- Dori vositalari
+- Tibbiy jihozlar
+- Sarflanadigan materiallar
+- Laboratoriya reagentlari
+- Steril materiallar
+- Boshqa tibbiy resurslar
+
+Har bir mahsulot uchun:
+
+- Mahsulot nomi
+- SKU
+- Barcode
+- Partiya
+- Miqdor
+- Birlik
+- Yaroqlilik muddati
+- Saqlash sharti
+- Yetkazib beruvchi
+- Xarid narxi
+- Ombor
+- Minimal qoldiq
+
+bo‘lsin.
+
+## 6.11. Shifoxona moliyasi
+
+Shifoxonaning barcha moliyaviy operatsiyalari yuritilsin:
+
+- Bemor to‘lovlari
+- Konsultatsiya to‘lovlari
+- Laboratoriya to‘lovlari
+- Diagnostika to‘lovlari
+- Yotoq to‘lovlari
+- Operatsiya to‘lovlari
+- Dori xarajatlari
+- Xodimlar ish haqi
+- Kommunal xarajatlar
+- Jihozlar xaridi
+- Yetkazib beruvchilar
+- Qaytarilgan to‘lovlar
+- Debitorlik
+- Kreditorlik
+
+Har bir moliyaviy operatsiya uchun:
+
+- Transaction ID
+- Tashkilot
+- Filial
+- Kassa
+- Operatsiya turi
+- Summa
+- Valyuta
+- To‘lov usuli
+- Operatsiya sababi
+- Sana
+- Operator
+- Bog‘langan buyurtma
+- Audit tarixi
+
+saqlansin.
+
+---
+
+# 7. DORIXONA MODULI
+
+Har bir dorixona mustaqil tashkilot sifatida platformada ishlasin.
+
+Dorixona o‘zining ichki ERP va POS tizimiga ega bo‘lsin.
+
+## 7.1. Dorixona profili
+
+- Dorixona nomi
+- Logo
+- Tavsif
+- Manzil
+- Xarita koordinatasi
+- Telefon
+- Email
+- Ish vaqti
+- Litsenziya raqami
+- Litsenziya hujjati
+- Farmatsevtlar
+- Filiallar
+- Yetkazib berish
+- Olib ketish
+- To‘lov usullari
+- Reyting
+- Sharhlar
+
+## 7.2. Dorilar katalogi
+
+Har bir dori uchun quyidagi ma’lumotlar bo‘lsin:
+
+- Dori nomi
+- Savdo nomi
+- Xalqaro patentlanmagan nomi
+- Faol modda
+- Dori shakli
+- Dozasi
+- Qadoq hajmi
+- Ishlab chiqaruvchi
+- Ishlab chiqarilgan davlat
+- Ro‘yxatdan o‘tish raqami
+- ATC kodi, mavjud bo‘lsa
+- Dori kategoriyasi
+- Retsept talab qilinadimi
+- Qo‘llanilish sohasi
+- Qarshi ko‘rsatmalar
+- Nojo‘ya ta’sirlar
+- O‘zaro ta’sirlar
+- Saqlash shartlari
+- Yo‘riqnoma
+- Qadoq rasmi
+- Rasmiy manba
+- Ma’lumot yangilangan sana
+
+Dori haqida ma’lumot ishonchli va tekshirilgan manbalardan olinishi kerak.
+
+AI tomonidan yaratilgan tibbiy ma’lumotlar tasdiqlanmagan holatda rasmiy dori yo‘riqnomasi sifatida ko‘rsatilmasin.
+
+## 7.3. Dorixona ombori
+
+Har bir dorixona va filialda alohida ombor bo‘lsin.
+
+Ombor quyidagilarni boshqarsin:
+
+- Dori kirimi
+- Dori chiqimi
+- Partiyalar
+- Yaroqlilik muddati
+- Xarid narxi
+- Sotuv narxi
+- Qoldiq
+- Rezerv qilingan miqdor
+- Sotish mumkin bo‘lgan miqdor
+- Shikastlangan mahsulot
+- Karantindagi mahsulot
+- Qaytarilgan mahsulot
+- Inventarizatsiya
+- Omborlararo transfer
+
+Muhim:
+
+Bir xil dori turli partiyalarda turli yaroqlilik muddatiga ega bo‘lishi mumkin.
+
+Shuning uchun faqat product stock saqlash bilan cheklanma.
+
+Quyidagi modeldan foydalan:
+
+Product
+
+ProductVariant
+
+Inventory
+
+InventoryBatch
+
+StockMovement
+
+StockReservation
+
+StockMovement tarixini o‘chirib yuborish mumkin bo‘lmasin.
+
+## 7.4. Dorilarni xarid qilish
+
+Dorixona yetkazib beruvchidan dori xarid qila olsin.
+
+Workflow:
+
+1. Xarid buyurtmasi yaratish.
+2. Yetkazib beruvchini tanlash.
+3. Mahsulotlarni tanlash.
+4. Miqdor va narxlarni belgilash.
+5. Xaridni tasdiqlash.
+6. Mahsulot kelishini kutish.
+7. Omborga qabul qilish.
+8. Partiya va yaroqlilik muddatini kiritish.
+9. Sifat tekshiruvi.
+10. Ombor qoldig‘ini oshirish.
+11. Yetkazib beruvchiga qarzdorlikni hisoblash.
+12. Xarid to‘lovini qayd qilish.
+
+## 7.5. Dorilarni sotish
+
+Har bir sotuv:
+
+- Sotuv raqami
+- Dorixona
+- Filial
+- Kassir
+- Bemor yoki xaridor
+- Mahsulotlar
+- Miqdor
+- Narx
+- Chegirma
+- Soliq
+- Umumiy summa
+- To‘lov usuli
+- Retsept ma’lumoti
+- Partiya
+- Chek
+
+ga ega bo‘lsin.
+
+Sotuv amalga oshganda:
+
+- Ombor qoldig‘i kamayadi.
+- Stock movement yaratiladi.
+- Moliyaviy transaction yaratiladi.
+- Chek yaratiladi.
+- Audit log yoziladi.
+
+## 7.6. Dorixona buyurtmalari
+
+Bemor xarita orqali dorixonani tanlaydi.
+
+Workflow:
+
+1. Dorixona tanlanadi.
+2. Filial tanlanadi.
+3. Dorilar katalogi ochiladi.
+4. Dori qoldig‘i tekshiriladi.
+5. Bemor dorilarni savatga qo‘shadi.
+6. Retsept talab qilinadigan dorilar tekshiriladi.
+7. Buyurtma yaratiladi.
+8. Dorixona buyurtmani qabul qiladi.
+9. Farmatsevt dorilarni tekshiradi.
+10. Dorilar partiyasi tanlanadi.
+11. Buyurtma tayyorlanadi.
+12. Bemor to‘lov qiladi.
+13. Buyurtma olib ketish yoki yetkazib berishga tayyorlanadi.
+14. Bemor buyurtmani oladi.
+15. Buyurtma yakunlanadi.
+
+Buyurtma statuslari:
+
+- draft
+- pending
+- accepted
+- rejected
+- awaiting_prescription
+- prescription_verified
+- preparing
+- ready_for_pickup
+- awaiting_courier
+- out_for_delivery
+- delivered
+- completed
+- cancelled
+- refund_pending
+- refunded
+
+Har bir status o‘zgarishi backend tomonidan tekshirilsin.
+
+## 7.7. Retseptli dorilar
+
+- Elektron retseptni tekshirish
+- Retseptning amal qilish muddati
+- Retseptdagi dori
+- Doza
+- Miqdor
+- Berilgan miqdor
+- Qolgan miqdor
+- Retseptni qayta ishlatishdan himoya
+- Farmatsevt tasdig‘i
+- Retsept tarixini saqlash
+
+Retseptli dorilarni oddiy online savat orqali qonuniy tekshiruvsiz sotishga ruxsat berilmasin.
+
+## 7.8. Dorixonaning kirim-chiqimlari
+
+Har bir dorixona uchun alohida moliyaviy dashboard yarat.
+
+Kirim:
+
+- Dori sotuvlari
+- Boshqa daromadlar
+- Yetkazib beruvchidan qaytarilgan pul
+- Platforma orqali tushgan to‘lovlar
+
+Chiqim:
+
+- Dori xaridlari
+- Xodimlar ish haqi
+- Ijara
+- Kommunal xizmatlar
+- Soliq
+- Yetkazib berish
+- Platforma komissiyasi
+- Boshqa xarajatlar
+
+Hisobotlar:
+
+- Kunlik
+- Haftalik
+- Oylik
+- Yillik
+- Filiallar bo‘yicha
+- Kassirlar bo‘yicha
+- Mahsulotlar bo‘yicha
+- Yetkazib beruvchilar bo‘yicha
+
+## 7.9. Dorixona foydasi
+
+Quyidagilarni alohida hisobla:
+
+- Gross revenue
+- Net revenue
+- Cost of goods sold
+- Gross profit
+- Operating expenses
+- Net profit
+- Platform commission
+- Tax
+- Refunds
+
+Sotuv summasini sof foyda deb ko‘rsatma.
+
+---
+
+# 8. DORI MA’LUMOTLARI VA TIBBIY ENSIKLOPEDIYA
+
+Platformada barcha dorilar uchun umumiy katalog bo‘lsin.
+
+Bemor dori nomini yozib qidiradi.
+
+Natijada:
+
+- Dori haqida ma’lumot
+- Faol modda
+- Dori shakli
+- Dozasi
+- Qanday holatlarda ishlatilishi
+- Qarshi ko‘rsatmalar
+- Nojo‘ya ta’sirlar
+- O‘zaro ta’sirlar
+- Saqlash shartlari
+- Rasmiy yo‘riqnoma
+- Ishlab chiqaruvchi
+- Analoglar
+- Dorixonalardagi mavjudligi
+- Narxlar
+- Eng yaqin dorixonalar
+
+ko‘rsatiladi.
+
+Dori ma’lumotlari uchun:
+
+- Manba
+- Manba URL
+- Tasdiqlovchi mutaxassis
+- Tasdiqlangan sana
+- Yangilangan sana
+- Versiya
+
+saqlansin.
+
+Dori analoglarini faqat nomi o‘xshashligi asosida tavsiya qilma.
+
+Faol modda, dozasi, shakli va klinik jihatdan mosligi tekshirilishi kerak.
+
+AI dori haqida tushuntirish berishi mumkin, lekin shifokor yoki farmatsevt tasdig‘isiz individual davolash tavsiyasini bermasin.
+
+---
+
+# 9. XARITA VA GEOLOCATION
+
+Platformaning eng muhim modullaridan biri xarita bo‘lsin.
+
+Xaritada:
+
+- Shifoxonalar
+- Klinikalar
+- Dorixonalar
+- Laboratoriyalar
+- Diagnostika markazlari
+- Shifokor kabinetlari
+- Tez yordam punktlari
+- Tibbiy xizmatlar
+
+ko‘rsatiladi.
+
+## 9.1. Xarita funksiyalari
+
+- Foydalanuvchining joylashuvini aniqlash
+- Eng yaqin shifoxonalarni ko‘rsatish
+- Eng yaqin dorixonalarni ko‘rsatish
+- Masofa bo‘yicha saralash
+- Narx bo‘yicha saralash
+- Reyting bo‘yicha saralash
+- Mutaxassislik bo‘yicha filtrlash
+- Ish vaqti bo‘yicha filtrlash
+- Hozir ochiq joylarni ko‘rsatish
+- Bo‘sh qabul vaqtlarini ko‘rsatish
+- Yo‘nalish olish
+- Filiallarni ko‘rsatish
+
+## 9.2. Xarita kartasi
+
+Har bir tashkilot kartasida:
+
+- Nomi
+- Logo
+- Reyting
+- Sharhlar soni
+- Masofa
+- Ish vaqti
+- Telefon
+- Xizmatlar
+- Narxlar
+- Litsenziya holati
+- Bo‘sh qabul vaqtlari
+- Buyurtma berish
+- Qabulga yozilish
+
+bo‘lsin.
+
+## 9.3. Geolocation xavfsizligi
+
+Foydalanuvchi joylashuvini faqat ruxsat berganda ol.
+
+Aniq koordinatalarni keraksiz saqlama.
+
+---
+
+# 10. ONLINE SHIFOKOR MASLAHATI
+
+Bemor shifokor bilan masofadan maslahatlashishi mumkin.
+
+Konsultatsiya turlari:
+
+- Matnli chat
+- Audio qo‘ng‘iroq
+- Video qo‘ng‘iroq
+- Rejalashtirilgan konsultatsiya
+
+## 10.1. Konsultatsiya workflow
+
+1. Bemor mutaxassisni tanlaydi.
+2. Shifokorning profilini ko‘radi.
+3. Narxni ko‘radi.
+4. Bo‘sh vaqtni tanlaydi.
+5. To‘lov qiladi.
+6. Konsultatsiya xonasi yaratiladi.
+7. Shifokor va bemor bog‘lanadi.
+8. Shifokor konsultatsiya yozuvini yaratadi.
+9. Zarur bo‘lsa, retsept yoki tahlil buyuriladi.
+10. Konsultatsiya yakunlanadi.
+11. Bemor fikr bildiradi.
+
+## 10.2. Konsultatsiya xavfsizligi
+
+- Shifokor identifikatsiyasi
+- Bemor identifikatsiyasi
+- Konsultatsiya uchun rozilik
+- Maxfiy aloqa
+- Kirish nazorati
+- Konsultatsiya tarixi
+- To‘lov tarixi
+- Shikoyat qilish
+- Konsultatsiyani bekor qilish
+
+Video yoki audio yozuvlar avtomatik ravishda saqlanmasin.
+
+Agar yozib olish funksiyasi bo‘lsa, alohida rozilik va qonuniy asos talab qilinsin.
+
+## 10.3. Shifokor daromadlari
+
+Har bir konsultatsiya bo‘yicha:
+
+- Konsultatsiya narxi
+- Platforma komissiyasi
+- Shifokor daromadi
+- To‘lov statusi
+- Payout statusi
+
+hisoblanadi.
+
+---
+
+# 11. LABORATORIYA VA DIAGNOSTIKA
+
+Platformada laboratoriyalar ham ishlasin.
+
+## Laboratoriya moduli
+
+- Laboratoriya profili
+- Filiallar
+- Tahlillar katalogi
+- Tahlil narxlari
+- Tahlil davomiyligi
+- Tahlilga tayyorgarlik
+- Namuna turi
+- Namuna olish
+- Uyga borib namuna olish
+- Tahlil buyurtmalari
+- Natijalar
+- Elektron hisobot
+
+## Diagnostika
+
+- UZI
+- MRT
+- KT
+- Rentgen
+- EKG
+- Boshqa diagnostika xizmatlari
+
+Har bir xizmat uchun:
+
+- Narx
+- Davomiylik
+- Tayyorgarlik
+- Mutaxassis
+- Filial
+- Bo‘sh vaqtlar
+- Natija olish usuli
+
+bo‘lsin.
+
+## Natijalar
+
+- Natija fayli
+- Natija sanasi
+- Laboratoriya
+- Tasdiqlovchi mutaxassis
+- Reference range
+- Natija statusi
+- Shifokor izohi
+
+Reference range laboratoriya va usulga qarab farq qilishi mumkinligini hisobga ol.
+
+---
+
+# 12. ELEKTRON TIBBIY KARTA
+
+Har bir bemor uchun elektron tibbiy karta bo‘lsin.
+
+Karta quyidagilarni saqlaydi:
+
+- Bemor profili
+- Allergiyalar
+- Surunkali kasalliklar
+- Oldingi tashxislar
+- Qabul tarixi
+- Tahlillar
+- Diagnostika
+- Retseptlar
+- Davolash rejalari
+- Operatsiyalar
+- Shifoxonaga yotqizilishlar
+- Tibbiy hujjatlar
+- Shifokor yozuvlari
+- Hayotiy ko‘rsatkichlar
+
+## Muhim qoidalar
+
+Tibbiy yozuvlar tarixini o‘chirib yuborma.
+
+Tahrirlar versiyalansin.
+
+Har bir yozuv:
+
+- Kim yaratgan
+- Qachon yaratgan
+- Kim tahrirlagan
+- Qachon tahrirlagan
+- Nima o‘zgargan
+- O‘zgarish sababi
+
+bilan saqlansin.
+
+Bemor o‘z tibbiy ma’lumotlariga kirish huquqini boshqarishi mumkin bo‘lsin.
+
+---
+
+# 13. TEZ YORDAM VA FAVQULODDA HOLATLAR
+
+Platformada favqulodda yordam moduli bo‘lsin.
+
+- Favqulodda yordam raqamlarini ko‘rsatish
+- Eng yaqin shifoxonalarni topish
+- Eng yaqin tez yordam punktlarini ko‘rsatish
+- Favqulodda kontaktlar
+- Bemorning ixtiyoriy tibbiy ma’lumot kartasi
+- Allergiyalar
+- Muhim tibbiy ogohlantirishlar
+
+Favqulodda yordam chaqiruvi davlat yoki rasmiy xizmat bilan integratsiya qilinmagan bo‘lsa, tizim chaqiruv amalga oshganini yolg‘on ko‘rsatmasin.
+
+Favqulodda holatlarda foydalanuvchiga rasmiy tez yordam xizmatiga murojaat qilishni aniq ko‘rsat.
+
+---
+
+# 14. TO‘LOV VA MOLIYAVIY TIZIM
+
+Platformada yagona payment management system yarat.
+
+To‘lov turlari:
+
+- Naqd
+- Bank kartasi
+- Online payment
+- Tashkilot kassasi
+- Sug‘urta
+- Boshqa ruxsat etilgan to‘lov usullari
+
+Har bir payment:
+
+- Payment ID
+- User
+- Organization
+- Order
+- Amount
+- Currency
+- Payment provider
+- Payment method
+- Status
+- Provider transaction ID
+- Created at
+- Paid at
+- Refunded at
+
+ga ega bo‘lsin.
+
+## To‘lov statuslari
+
+- pending
+- processing
+- paid
+- failed
+- cancelled
+- refund_pending
+- partially_refunded
+- refunded
+
+## Payment security
+
+- Webhook signature verification
+- Idempotency key
+- Duplicate payment protection
+- Transaction reconciliation
+- Payment timeout
+- Refund workflow
+- Audit log
+
+To‘lov muvaffaqiyatli bo‘lmaguncha buyurtmani paid deb belgilama.
+
+---
+
+# 15. PLATFORMANING DAROMAD MODELI
+
+Platforma quyidagi usullar orqali daromad olishi mumkin:
+
+1. Shifoxonalardan oylik obuna.
+2. Dorixonalardan oylik obuna.
+3. Buyurtmalar uchun komissiya.
+4. Online konsultatsiya komissiyasi.
+5. Premium tashkilot profili.
+6. Premium analitika.
+7. Korporativ tariflar.
+8. Qo‘shimcha modullar uchun to‘lov.
+
+Har bir tarif:
+
+- Tarif nomi
+- Narxi
+- Billing period
+- Limitlar
+- Modullar
+- Filiallar soni
+- Xodimlar soni
+- Buyurtmalar limiti
+- Komissiya
+- Trial period
+- Faollik statusi
+
+ga ega bo‘lsin.
+
+Platforma tashkilotlardan oladigan komissiyani har bir operatsiyada alohida hisoblasin.
+
+---
+
+# 16. BILDIRISHNOMALAR
+
+Notification system yarat.
+
+Kanallar:
+
+- In-app
+- Email
+- SMS
+- Telegram
+- Push notification
+
+Bildirishnoma turlari:
+
+- Ro‘yxatdan o‘tish
+- Login xavfsizlik ogohlantirishi
+- Qabul tasdiqlanishi
+- Qabul eslatmasi
+- Qabul bekor qilinishi
+- Dori buyurtmasi
+- Buyurtma tayyor
+- Yetkazib berish
+- To‘lov
+- Refund
+- Tahlil natijasi
+- Shifokor xabari
+- Shikoyat javobi
+- Litsenziya muddati tugashi
+- Ombor qoldig‘i kamayishi
+- Dori yaroqlilik muddati yaqinlashishi
+
+Notification queue va retry mechanism bo‘lsin.
+
+---
+
+# 17. SHARHLAR VA REYTING
+
+Foydalanuvchilar:
+
+- Shifoxonaga
+- Shifokorga
+- Dorixonaga
+- Laboratoriyaga
+
+reyting va sharh qoldira olsin.
+
+Sharhlar:
+
+- Faqat haqiqiy xizmat olgan foydalanuvchi tomonidan yozilishi
+- Moderatsiyadan o‘tishi
+- Shikoyat qilinishi
+- Javob berilishi
+- Tahrir tarixiga ega bo‘lishi
+
+mumkin bo‘lsin.
+
+Soxta sharhlarni aniqlash mexanizmi yarat.
+
+---
+
+# 18. QIDIRUV TIZIMI
+
+Global search yarat.
+
+Foydalanuvchi quyidagilarni qidira olsin:
+
+- Shifoxona
+- Shifokor
+- Dorixona
+- Dori
+- Laboratoriya
+- Tahlil
+- Tibbiy xizmat
+- Mutaxassislik
+- Filial
+
+Qidiruv:
+
+- O‘zbekcha
+- Ruscha
+- Inglizcha
+
+tillarni qo‘llab-quvvatlasin.
+
+Imlo xatolari bilan qidirishni ham imkon qadar qo‘llab-quvvatla.
+
+---
+
+# 19. ANALITIKA VA DASHBOARD
+
+## Platforma admin analitikasi
+
+- Umumiy foydalanuvchilar
+- Faol foydalanuvchilar
+- Shifoxonalar
+- Dorixonalar
+- Shifokorlar
+- Buyurtmalar
+- Qabulga yozilishlar
+- Online konsultatsiyalar
+- Platforma daromadi
+- Komissiyalar
+- To‘lovlar
+- Refundlar
+- Tashkilotlar o‘sishi
+- Hududlar bo‘yicha statistikalar
+
+## Shifoxona analitikasi
+
+- Kunlik bemorlar
+- Qabul soni
+- Shifokorlar bandligi
+- Bo‘limlar samaradorligi
+- Xizmatlar daromadi
+- Xarajatlar
+- Filiallar taqqoslanishi
+- Bemorlar oqimi
+- No-show ko‘rsatkichi
+
+## Dorixona analitikasi
+
+- Kunlik sotuvlar
+- Oylik sotuvlar
+- Eng ko‘p sotilgan dorilar
+- Kam sotilgan dorilar
+- Ombor qoldig‘i
+- Yaroqlilik muddati yaqin mahsulotlar
+- Gross profit
+- Net profit
+- Xarajatlar
+- Buyurtmalar
+- Filiallar bo‘yicha natijalar
+- Kassirlar faoliyati
+
+Analitika uchun ma’lumotlarni real transaction jadvallaridan to‘g‘ridan-to‘g‘ri og‘ir querylar bilan hisoblashdan saqlan.
+
+Zarur joylarda agregatsiya, materialized views yoki reporting tables ishlat.
+
+---
+
+# 20. AUDIT VA LOGGING
+
+Har bir muhim operatsiya auditga yozilsin.
+
+Audit qilinadigan amallar:
+
+- Login
+- Logout
+- Failed login
+- Password reset
+- Role change
+- Permission change
+- Organization creation
+- License approval
+- Medical record access
+- Medical record update
+- Prescription creation
+- Prescription verification
+- Inventory adjustment
+- Sale
+- Refund
+- Payment
+- Payout
+- User suspension
+- Data export
+
+Audit log:
+
+- Actor
+- Action
+- Resource type
+- Resource ID
+- Organization ID
+- Timestamp
+- IP
+- Device
+- Before
+- After
+- Reason
+
+Audit logni oddiy admin tomonidan o‘chirib bo‘lmasin.
+
+---
+
+# 21. XAVFSIZLIK
+
+Platformada quyidagilarni amalga oshir:
+
+- Secure authentication
+- JWT yoki xavfsiz session management
+- Refresh token rotation
+- Password hashing
+- Rate limiting
+- Brute-force protection
+- MFA
+- Role-based access control
+- Organization-level access control
+- Input validation
+- SQL injection protection
+- XSS protection
+- CSRF protection
+- Secure file upload
+- Malware scanning
+- API throttling
+- Encryption in transit
+- Encryption at rest
+- Secret management
+- Backup
+- Disaster recovery
+- Security audit
+- Session revocation
+
+Tibbiy ma’lumotlarni oddiy public API orqali qaytarma.
+
+Har bir API endpoint permission va tenant scope tekshirsin.
+
+---
+
+# 22. MA’LUMOTLAR BAZASI
+
+Professional relational database architecture yarat.
+
+Asosiy entitylar:
+
+- User
+- UserProfile
+- Patient
+- Doctor
+- Organization
+- OrganizationMember
+- OrganizationRole
+- Permission
+- Hospital
+- HospitalBranch
+- HospitalDepartment
+- Pharmacy
+- PharmacyBranch
+- Laboratory
+- Service
+- Appointment
+- Queue
+- MedicalRecord
+- Diagnosis
+- Prescription
+- PrescriptionItem
+- Medicine
+- MedicineCategory
+- Manufacturer
+- PharmacyProduct
+- Inventory
+- InventoryBatch
+- StockMovement
+- StockReservation
+- Supplier
+- PurchaseOrder
+- PurchaseOrderItem
+- Sale
+- SaleItem
+- Order
+- OrderItem
+- Payment
+- Refund
+- Payout
+- Consultation
+- LabOrder
+- LabResult
+- MedicalDocument
+- Review
+- Notification
+- Subscription
+- SubscriptionPlan
+- Commission
+- Expense
+- FinancialTransaction
+- AuditLog
+- SupportTicket
+
+Har bir jadval uchun:
+
+- Fieldlar
+- Data type
+- Primary key
+- Foreign key
+- Index
+- Unique constraint
+- Nullable
+- Default value
+- Relationship
+
+aniq belgilansin.
+
+Database migrationlar yarat.
+
+Soft delete va hard delete siyosatini entity turiga qarab belgilab chiq.
+
+Moliyaviy va tibbiy tarixni oddiy delete bilan yo‘qotma.
+
+---
+
+# 23. BACKEND ARXITEKTURASI
+
+Backendni modular monolith sifatida boshlashni ko‘rib chiq.
+
+Mikroservislarga faqat haqiqiy ehtiyoj paydo bo‘lganda ajrat.
+
+Tavsiya etiladigan modullar:
+
+- Auth Module
+- Users Module
+- Organizations Module
+- Permissions Module
+- Hospitals Module
+- Pharmacies Module
+- Doctors Module
+- Appointments Module
+- Medical Records Module
+- Medicines Module
+- Inventory Module
+- Orders Module
+- Payments Module
+- Consultations Module
+- Laboratories Module
+- Notifications Module
+- Reviews Module
+- Analytics Module
+- Audit Module
+- Support Module
+- Admin Module
+
+Har bir modul:
+
+- Controller
+- Service
+- Repository
+- DTO
+- Validation
+- Entity yoki schema
+- Permission
+- Tests
+
+ga ega bo‘lsin.
+
+Business logic controller ichiga yozilmasin.
+
+---
+
+# 24. API DESIGN
+
+REST API yoki boshqa mos API architecture tanla.
+
+Har bir endpoint uchun:
+
+- Method
+- URL
+- Request body
+- Response
+- Validation
+- Authentication
+- Permission
+- Error cases
+- Status code
+
+aniq belgilanadi.
+
+API versioning ishlat.
+
+Pagination, filtering, sorting va search standartlashtirilsin.
+
+API documentation OpenAPI/Swagger orqali yaratiladi.
+
+Muhim endpointlar:
+
+- Auth
+- Users
+- Organizations
+- Hospitals
+- Pharmacies
+- Doctors
+- Appointments
+- Medicines
+- Orders
+- Inventory
+- Payments
+- Medical records
+- Consultations
+- Laboratory
+- Reviews
+- Notifications
+- Analytics
+- Admin
+
+---
+
+# 25. FRONTEND
+
+Frontend professional, zamonaviy, responsive va foydalanishga qulay bo‘lsin.
+
+Alohida interfeyslar:
+
+1. Public website
+2. Patient dashboard
+3. Doctor dashboard
+4. Hospital dashboard
+5. Pharmacy dashboard
+6. Platform admin dashboard
+
+Har bir dashboard foydalanuvchining roliga mos bo‘lsin.
+
+## Design principles
+
+- Clean UI
+- Professional healthcare design
+- Responsive
+- Desktop-first admin dashboard
+- Mobile-friendly patient experience
+- Accessible
+- Fast loading
+- Consistent design system
+- Reusable components
+- Empty states
+- Loading states
+- Error states
+- Skeleton loaders
+- Confirmation dialogs
+- Toast notifications
+
+Dizayn juda oddiy yoki havaskor ko‘rinmasin.
+
+Barcha dashboardlar bir xil design systemdan foydalansin.
+
+---
+
+# 26. FILE STORAGE
+
+Tibbiy hujjatlar, rasmlar va fayllar uchun secure object storage ishlat.
+
+Fayllar:
+
+- Shifokor sertifikatlari
+- Tashkilot litsenziyalari
+- Tibbiy hujjatlar
+- Laboratoriya natijalari
+- Dori rasmlari
+- Shifoxona rasmlari
+- Profil rasmlari
+
+Fayllar uchun:
+
+- Private storage
+- Signed URL
+- Access control
+- File size limit
+- File type validation
+- Virus scanning
+- Upload audit
+
+bo‘lsin.
+
+Tibbiy fayllarni public URL orqali ochiq qilib qo‘yma.
+
+---
+
+# 27. TESTING
+
+Har bir modul uchun testlar yoz.
+
+## Unit tests
+
+- Business logic
+- Validation
+- Calculations
+- Permission checks
+- Status transitions
+
+## Integration tests
+
+- Database
+- Authentication
+- Organization isolation
+- Payment workflow
+- Order workflow
+- Appointment workflow
+- Inventory workflow
+
+## E2E tests
+
+Quyidagi real jarayonlarni test qil:
+
+1. Bemor ro‘yxatdan o‘tadi.
+2. Shifoxona topadi.
+3. Shifokor tanlaydi.
+4. Qabulga yoziladi.
+5. To‘lov qiladi.
+6. Shifokor qabulni yakunlaydi.
+
+Yana:
+
+1. Dorixona ro‘yxatdan o‘tadi.
+2. Admin tasdiqlaydi.
+3. Dorixona mahsulot qo‘shadi.
+4. Omborga mahsulot kiritadi.
+5. Bemor dori buyurtma qiladi.
+6. Farmatsevt buyurtmani tayyorlaydi.
+7. Bemor to‘lov qiladi.
+8. Buyurtma beriladi.
+9. Ombor qoldig‘i kamayadi.
+10. Moliyaviy hisobot yangilanadi.
+
+## Security tests
+
+- Boshqa tashkilot ma’lumotlariga kirish
+- Ruxsatsiz endpoint
+- Role escalation
+- Duplicate payment
+- Duplicate order
+- Inventory race condition
+- Prescription misuse
+- Unauthorized medical record access
+
+---
+
+# 28. DEVOPS VA DEPLOYMENT
+
+Production deployment uchun quyidagilarni loyihala:
+
+- Development
+- Staging
+- Production
+- Environment variables
+- Docker
+- CI/CD
+- Database migrations
+- Backup
+- Monitoring
+- Error tracking
+- Logging
+- Health checks
+- Uptime monitoring
+- SSL
+- Domain
+- Rate limiting
+- Database connection pooling
+
+Production database uchun persistent storage ishlat.
+
+SQLite kabi lokal faylga bog‘langan database katta multi-tenant production platforma uchun asosiy database sifatida tanlanmasin.
+
+PostgreSQL kabi relational database ko‘rib chiqilsin.
+
+Redis quyidagi maqsadlarda ishlatilishi mumkin:
+
+- Cache
+- Queue
+- Rate limiting
+- Temporary reservations
+- Distributed locks
+
+---
+
+# 29. HUQUQIY VA TIBBIY TALABLAR
+
+Platformani O‘zbekiston bozoriga moslab loyihala.
+
+Quyidagilarni tekshir:
+
+- Shaxsiy ma’lumotlarni himoya qilish
+- Tibbiy ma’lumotlarni qayta ishlash
+- Tibbiy sir
+- Elektron tibbiy hujjatlar
+- Shifokor vakolati
+- Dorixona litsenziyasi
+- Dori vositalarini sotish
+- Retseptli dorilar
+- Online konsultatsiya
+- Elektron to‘lovlar
+- Soliq va moliyaviy hisobot
+- Elektron hujjatlar
+- Ma’lumotlarni saqlash va lokalizatsiya talablari
+
+Amaldagi qonunchilikni rasmiy manbalardan tekshir.
+
+Huquqiy talablarni kod ichiga qattiq yozib qo‘yma.
+
+Ularni configuration va policy layer orqali boshqarish imkonini yarat.
+
+Qonunchilik o‘zgarsa, butun tizimni qayta yozishga to‘g‘ri kelmasin.
+
+---
+
+# 30. AI MODULI
+
+Platformaga AI yordamchisi qo‘shilishi mumkin.
+
+AI quyidagilarni bajarsin:
+
+- Tibbiy terminlarni oddiy tilda tushuntirish
+- Dori yo‘riqnomasini tushuntirish
+- Shifoxona va xizmatlarni topishda yordam berish
+- Qabulga yozilishda yordam berish
+- Tibbiy hujjatlarni umumlashtirish
+- Shifokor uchun hujjat tayyorlashda yordam
+- Dorixona uchun inventar analitikasi
+- Admin uchun hisobotlarni tushuntirish
+
+AI quyidagilarni mustaqil bajarmasin:
+
+- Yakuniy tashxis qo‘yish
+- Shifokor o‘rniga davolash qarori chiqarish
+- Retseptni tasdiqlash
+- Retseptli dori berishga ruxsat berish
+- Shifokor tasdig‘isiz tibbiy hujjatni o‘zgartirish
+
+AI javoblari manbalar va ishonchlilik darajasi bilan ko‘rsatilishi kerak.
+
+---
+
+# 31. QO‘SHIMCHA MODULLAR
+
+Loyihani kengaytirish uchun quyidagi modullarni ham ko‘rib chiq.
+
+## Sug‘urta
+
+- Sug‘urta kompaniyalari
+- Sug‘urta polislari
+- Qamrab olinadigan xizmatlar
+- Sug‘urta orqali to‘lov
+- Claim
+- Claim status
+- Sug‘urta hisobotlari
+
+## Corporate healthcare
+
+- Korxonalar
+- Xodimlar
+- Korporativ tibbiy paketlar
+- Profilaktik tekshiruvlar
+- Korporativ shifokorlar
+- Korporativ to‘lovlar
+
+## Home healthcare
+
+- Uyga shifokor chaqirish
+- Uyga hamshira chaqirish
+- Uyda tahlil olish
+- Uyda muolaja
+- Xizmat ko‘rsatuvchi xodimlarni biriktirish
+
+## Tibbiy uskunalar
+
+- Uskunalar katalogi
+- Uskunalarni ijaraga olish
+- Uskunalarni sotib olish
+- Uskunalarni ta’mirlash
+- Uskunalar inventari
+
+## Support center
+
+- Bemor shikoyatlari
+- Tashkilot shikoyatlari
+- To‘lov muammolari
+- Buyurtma muammolari
+- Tibbiy xizmat bo‘yicha murojaatlar
+- Ticket management
+- SLA
+- Escalation
+
+---
+
+# 32. MA’LUMOTLAR VA STATUSLAR UCHUN QAT’IY QOIDALAR
+
+Har bir biznes entity uchun lifecycle yarat.
+
+Masalan, appointment:
+
+pending → confirmed → checked_in → in_progress → completed
+
+Har bir transition uchun:
+
+- Kim o‘zgartirishi mumkin
+- Qaysi shartlar bajarilishi kerak
+- Qaysi ma’lumotlar talab qilinadi
+- Qanday notification yuboriladi
+- Qanday audit yoziladi
+
+aniq belgilansin.
+
+Noto‘g‘ri status transitionlar backend tomonidan rad etilsin.
+
+---
+
+# 33. PERFORMANCE VA SCALABILITY
+
+Platforma kelajakda:
+
+- Minglab tashkilotlar
+- Yuz minglab foydalanuvchilar
+- Millionlab mahsulotlar
+- Katta miqdordagi buyurtmalar
+- Katta tibbiy ma’lumotlar
+
+bilan ishlashi mumkinligini hisobga ol.
+
+Quyidagilarni loyihala:
+
+- Database indexing
+- Query optimization
+- Caching
+- Pagination
+- Background jobs
+- Queue processing
+- Search indexing
+- Image optimization
+- CDN
+- Horizontal scaling
+- Monitoring
+
+Har bir modulni keraksiz darajada murakkablashtirma, lekin kelajakdagi o‘sishga tayyor bo‘lsin.
+
+---
+
+# 34. ISHLAB CHIQISH BOSQICHLARI
+
+Loyihani bir vaqtning o‘zida to‘liq yozishga urinma.
+
+Quyidagi bosqichlarda ishlab chiq.
+
+## Phase 1 — Foundation
+
+- Architecture
+- Database design
+- Authentication
+- User roles
+- Organization management
+- Permission system
+- Admin panel
+- Audit log
+
+## Phase 2 — Hospital MVP
+
+- Hospital profile
+- Branches
+- Doctors
+- Services
+- Appointment booking
+- Patient dashboard
+- Hospital dashboard
+
+## Phase 3 — Pharmacy MVP
+
+- Pharmacy profile
+- Medicine catalog
+- Inventory
+- Stock movements
+- Orders
+- POS
+- Payments
+- Pharmacy dashboard
+
+## Phase 4 — Medical services
+
+- Doctor consultation
+- Medical records
+- Laboratory
+- Diagnostics
+- Prescription
+- Medical documents
+
+## Phase 5 — Advanced platform
+
+- Map
+- Geolocation
+- Delivery
+- Notifications
+- Analytics
+- Subscription
+- Commission
+- Insurance
+- AI assistant
+
+Har bir bosqich tugagandan keyin test, review va deployment qil.
+
+---
+
+# 35. AI DASTURCHI UCHUN ISH TARTIBI
+
+Sen loyihani boshlashdan oldin quyidagi ishlarni bajar.
+
+## Birinchi bosqich
+
+Menga quyidagilarni tayyorla:
+
+1. To‘liq project architecture
+2. System architecture diagram
+3. Database ER diagram
+4. Barcha user roles
+5. Permission matrix
+6. Barcha modullar ro‘yxati
+7. API structure
+8. Folder structure
+9. Development roadmap
+10. MVP scope
+
+## Ikkinchi bosqich
+
+Database schema va backend foundation yarat.
+
+## Uchinchi bosqich
+
+Authentication, roles va organization isolation tizimini yarat.
+
+## To‘rtinchi bosqich
+
+Hospital va pharmacy modullarini bosqichma-bosqich ishlab chiq.
+
+## Beshinchi bosqich
+
+Frontend dashboardlarni yarat.
+
+## Oltinchi bosqich
+
+Payment, notification, analytics va boshqa modullarni qo‘sh.
+
+## Yettinchi bosqich
+
+Testing, security review va deployment.
+
+---
+
+# 36. KOD YOZISH TALABLARI
+
+- TypeScript ishlat.
+- Strict typing yoqilgan bo‘lsin.
+- Any type dan imkon qadar foydalanma.
+- Business logicni controller ichiga yozma.
+- Reusable components yarat.
+- Reusable services yarat.
+- DTO va validation ishlat.
+- Error handling standart bo‘lsin.
+- Naming convention bir xil bo‘lsin.
+- Environment variables ishlat.
+- Secrets GitHubga yuborilmasin.
+- Database migrations ishlat.
+- Code duplicationni kamaytir.
+- Test yoz.
+- README yoz.
+- API documentation yarat.
+
+Agar texnologiya tanlashda qaror kerak bo‘lsa, bir nechta variantni solishtirib, eng maqbulini tanla va sababini tushuntir.
+
+---
+
+# 37. YAKUNIY TALAB
+
+Men bu loyihani kelajakda katta healthcare platformaga aylantirmoqchiman.
+
+Shuning uchun sen:
+
+- Har bir rolni chuqur tahlil qil.
+- Har bir tashkilotning ichki boshqaruvini hisobga ol.
+- Har bir buyurtma jarayonini batafsil yoz.
+- Har bir dori uchun ombor va partiya tizimini yarat.
+- Har bir moliyaviy operatsiyani hisobga ol.
+- Har bir tashkilot ma’lumotlarini himoya qil.
+- Har bir tibbiy ma’lumotni xavfsiz saqla.
+- Har bir modulni kengaytirish imkonini yarat.
+- Har bir workflow uchun test yoz.
+- Har bir biznes jarayonni real hayotga moslashtir.
+
+Men faqat frontend yoki demo loyiha xohlamayman.
+
+Men haqiqiy foydalanuvchilar, shifoxonalar, dorixonalar, shifokorlar va bemorlar foydalanishi mumkin bo‘lgan professional, xavfsiz, kengaytiriladigan healthcare platforma yaratmoqchiman.
+
+Loyihani ishlab chiqishda hech qanday muhim biznes jarayonni e’tiborsiz qoldirma.
+
+Avval to‘liq tahlil va arxitektura tayyorla.
+
+Keyin kod yozishni boshlaymiz.
+
+Har bir bosqichda menga nima yaratilgani, nima ishlayotgani, qanday test qilingani va keyingi bosqich nima ekanini tushuntirib bor.
